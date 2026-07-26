@@ -38,7 +38,10 @@ field-player module found **only four** columns with any consumer:
 
 `Field_DispatchInteractAction` is a switch on the interaction-target type; most types aren't
 capability-gated, only types 12/10 are (Bool 10/11) — the in-world **ladder** prompt is one of those two,
-so both are enabled to cover it. `Bool 6/7/9/13/14/15/16` have no consumer (no effect). The disable-block
+so both are enabled to cover it. **Caveat:** enabling the capability only restores the *prompt* — actions
+that play a custom animation (ladder climbing especially) are still functionally broken while transformed
+because the Digimon rig lacks the exact-name animation bones, so the Temporary-Human hotkey remains the
+real workaround for those. (This is the same rig limitation as the cutscene/look-at T-posing.) `Bool 6/7/9/13/14/15/16` have no consumer (no effect). The disable-block
 `+735` (`DisableSystemLadder`) is a *separate* script-driven mechanism, not the model gate. Full map in
 [`FIELD-DISABLE-API.md`](FIELD-DISABLE-API.md). The Temporary-Human hotkey remains as an optional fallback.
 

@@ -7,10 +7,12 @@ character's model** to any of 582 Digimon, chosen from an in-game config dropdow
   enable, change, or remove the mod at any time without corrupting a save.
 - **HUD-safe** — the game still sees the normal player at rest, so gender/HUD logic works.
 - **Crash-safe** — cutscene crashes from missing rig bones are guarded.
-- **Field actions work while transformed** — the game gates `Q Analyze`, the in-world interaction prompt
-  (ladders, examine points, pickups, talk points), and the Digimon-ride mount prompt on a per-model
-  capability flag that stock swaps leave off; the mod re-enables all three. An optional Temporary-Human
-  hotkey remains as a fallback for anything still locked to the human form.
+- **Field prompts work while transformed** — the game gates `Q Analyze`, the in-world interaction prompt
+  (examine points, pickups, talk points, ladders), and the Digimon-ride mount prompt on a per-model
+  capability flag that stock swaps leave off; the mod re-enables all of them so the prompts appear and
+  fire as a Digimon. **Caveat:** actions that play a *custom animation* — ladder climbing is the clearest
+  case — are functionally broken while transformed (Digimon rigs lack the exact-name animation bones), so
+  use the optional **Temporary-Human hotkey** to revert, perform the action, then swap back.
 - **Digimon ride** — you can start a Digimon ride while *rendered* as a Digimon (on by default). The mount
   rig assumes a human player, so some Digimon may misalign or crash on mount; a **Allow Digimon Ride** config
   toggle re-enables the crash guard (blocks the ride while swapped) if you hit that. Human / None /
