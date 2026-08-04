@@ -39,9 +39,14 @@ field-player module found **only four** columns with any consumer:
 `Field_DispatchInteractAction` is a switch on the interaction-target type; most types aren't
 capability-gated, only types 12/10 are (Bool 10/11) — the in-world **ladder** prompt is one of those two,
 so both are enabled to cover it. **Caveat:** enabling the capability only restores the *prompt* — actions
-that play a custom animation (ladder climbing especially) are still functionally broken while transformed
-because the Digimon rig lacks the exact-name animation bones, so the Temporary-Human hotkey remains the
-real workaround for those. (This is the same rig limitation as the cutscene/look-at T-posing.) `Bool 6/7/9/13/14/15/16` have no consumer (no effect). The disable-block
+that play a custom animation are functionally broken while transformed for most Digimon, because the
+rig lacks the exact-name animation bones. **Ladder climbing is now a solved case for three models**
+(`chr090` Guilmon, `chr027` WarGreymon, `chr391` Renamon) via a separate data-only mod,
+`timestranger.noah.guilmonladder`, that retargets real `chrNNN_fg01_u/d*` clips — see the
+`AnimationFixes` repo's `docs/LADDER-RE.md`/`LADDER-RETARGET.md`. For every other Digimon, and for
+cutscene look-at/facial constraints on all models (a different, harder problem — see
+`AnimationFixes/docs/LOOKAT-RE.md`), the Temporary-Human hotkey remains the real workaround.
+`Bool 6/7/9/13/14/15/16` have no consumer (no effect). The disable-block
 `+735` (`DisableSystemLadder`) is a *separate* script-driven mechanism, not the model gate. Full map in
 [`FIELD-DISABLE-API.md`](FIELD-DISABLE-API.md). The Temporary-Human hotkey remains as an optional fallback.
 
@@ -206,6 +211,16 @@ game Lua; this note is retained for future script-based mods.
   `player_change_model` column `Bool 8`. Generated rows now set it true; prompt visibility and action
   dispatch were verified in game. Full trace: [`ANALYZE-GATE.md`](ANALYZE-GATE.md).
 - **Animation retargeting** for non-humanoid rigs lives in the separate `AnimationFixes` repo.
+  Ladder climbing is solved (as real retargeted `.anim` clips, not a fallback) for `chr090`/`chr027`/
+  `chr391` via its `timestranger.noah.guilmonladder` mod. Cutscene look-at/aim traces to a **data-table
+  gate**: `FacePart`/`ModelMotionAim` are only constructed for a model that has a row in
+  `union_model.mbe`, and no regular Digimon has one (confirmed against the actual CSV — only the
+  player and the built-in Aegiomon forms do). Plausibly fixable by appending a `union_model.mbe` row,
+  code-free, but untested. See `AnimationFixes/docs/LOOKAT-RE.md`.
+- **Digimon-ride: the "crash" `AllowDigimonRide` guards against was never confirmed, and per the mod
+  author it likely doesn't occur** — the real symptom is the Digimon T-posing while mounted, the same
+  missing-animation category as the ladder gap, not a native fault. See
+  [`RIDE-CRASH-RE.md`](RIDE-CRASH-RE.md).
 - **Field disable/prohibit Lua API** (`Field.DisableMenu`/`DisableAnalyze`/… and the shared flag block at
   `subsystem[419]+0x33F8`, bytes +730..+737) is fully mapped and named in the IDB — see
   [`FIELD-DISABLE-API.md`](FIELD-DISABLE-API.md). It is *not* the analyze gate (block is null in normal play).

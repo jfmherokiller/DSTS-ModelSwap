@@ -10,9 +10,11 @@ character's model** to any of 582 Digimon, chosen from an in-game config dropdow
 - **Field prompts work while transformed** — the game gates `Q Analyze`, the in-world interaction prompt
   (examine points, pickups, talk points, ladders), and the Digimon-ride mount prompt on a per-model
   capability flag that stock swaps leave off; the mod re-enables all of them so the prompts appear and
-  fire as a Digimon. **Caveat:** actions that play a *custom animation* — ladder climbing is the clearest
-  case — are functionally broken while transformed (Digimon rigs lack the exact-name animation bones), so
-  use the optional **Temporary-Human hotkey** to revert, perform the action, then swap back.
+  fire as a Digimon. **Caveat:** actions that play a *custom animation* are functionally broken while
+  transformed for most Digimon (rigs lack the exact-name animation bones). Ladder climbing is a solved
+  exception for Guilmon/WarGreymon/Renamon — install the companion `timestranger.noah.guilmonladder`
+  mod (see the `AnimationFixes` repo) for a real climb animation on those three. For everyone else, use
+  the optional **Temporary-Human hotkey** to revert, perform the action, then swap back.
 - **Digimon ride** — you can start a Digimon ride while *rendered* as a Digimon (on by default). The mount
   rig assumes a human player, so some Digimon may misalign or crash on mount; a **Allow Digimon Ride** config
   toggle re-enables the crash guard (blocks the ride while swapped) if you hit that. Human / None /
@@ -83,6 +85,10 @@ The remaining animation retargeting work lives in a separate follow-up repo (`An
 ## Known limitations & open follow-ups
 - **Cutscene / look-at / facial** animations T-pose on Digimon rigs (missing exact-name bones); the
   associated crash is guarded. Body animation retargets by bone role for humanoid (A/B) tiers.
+- **Ladder climbing** is a real, retargeted animation (not just a safe fallback) for Guilmon
+  (`chr090`), WarGreymon (`chr027`), and Renamon (`chr391`) via the companion `AnimationFixes` repo's
+  `timestranger.noah.guilmonladder` mod. Every other Digimon still uses the Temporary-Human hotkey
+  workaround for ladders.
 - **Analyze (`Q`) now works directly in Digimon form.** The field gate consumes `Bool 8` from the active
   `player_change_model` row; v1.2.0 enables it for every generated row. The optional
   **Temporary-Human hotkey** remains for other human-only interactions and troubleshooting. See

@@ -60,6 +60,9 @@ strong hint, not a guarantee.)
 - **Body animation** retargets by bone role, so it works for humanoid (A/B) Digimon; **look-at /
   head-tracking and facial expressions** need exact-name bones no Digimon has → those specific
   animations T-pose or stay neutral for everyone (the associated crash is guarded).
+- **Ladder climbing** has a real retargeted animation for Guilmon (`chr090`), WarGreymon (`chr027`),
+  and Renamon (`chr391`) via the companion `timestranger.noah.guilmonladder` mod (`AnimationFixes`
+  repo). Other Digimon still need the Temporary-Human hotkey for ladders.
 - **Non-humanoid (F_) Digimon** T-pose broadly — expected, since they lack the humanoid skeleton.
 - **Analyze (`Q`) is enabled in Digimon form by the generated `player_change_model` rows.** The optional
   **Temporary-Human Hotkey** remains available if another interaction still requires the human form.
